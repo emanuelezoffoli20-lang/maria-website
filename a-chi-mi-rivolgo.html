@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Chi Mi Rivolgo — Dott.ssa Maria Zoffoli</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z' fill='%23A1A16A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* page-specific */
+    .nav-logo-text { font-family: 'IBM Plex Serif', serif; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    
+    .audience-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+    
+    .audience-card {
+          background: var(--warm-white);
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 32px 28px;
+          opacity: 0;
+          transform: translateY(24px);
+          transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .audience-card.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .audience-card:nth-child(1) { transition-delay: 0s; }
+    
+    .audience-card:nth-child(2) { transition-delay: 0.12s; }
+    
+    .audience-card:nth-child(3) { transition-delay: 0.24s; }
+    
+    .audience-icon { width: 48px; height: 48px; background: rgba(194,117,64,0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    
+    .audience-title { font-family: 'IBM Plex Serif', serif; font-size: 20px; font-weight: 500; color: var(--charcoal); margin-bottom: 10px; }
+    
+    .audience-desc { font-size: 14px; color: var(--neutral-mid); line-height: 1.7; }
+    
+    .issues-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0;
+        }
+    
+    .issue-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          padding: 22px 0;
+          border-bottom: 1px solid var(--border);
+          opacity: 0;
+          transform: translateY(16px);
+          transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .issue-item:nth-child(odd)  { padding-right: 40px; border-right: 1px solid var(--border); }
+    
+    .issue-item:nth-child(even) { padding-left: 40px; }
+    
+    .issue-item:nth-last-child(-n+2) { border-bottom: none; }
+    
+    .issue-item.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .issue-item:nth-child(1) { transition-delay: 0s; }
+    
+    .issue-item:nth-child(2) { transition-delay: 0.05s; }
+    
+    .issue-item:nth-child(3) { transition-delay: 0.10s; }
+    
+    .issue-item:nth-child(4) { transition-delay: 0.15s; }
+    
+    .issue-item:nth-child(5) { transition-delay: 0.20s; }
+    
+    .issue-item:nth-child(6) { transition-delay: 0.25s; }
+    
+    .issue-item:nth-child(7) { transition-delay: 0.30s; }
+    
+    .issue-item:nth-child(8) { transition-delay: 0.35s; }
+    
+    .issue-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rust); flex-shrink: 0; margin-top: 6px; }
+    
+    .issue-title { font-size: 15px; font-weight: 500; color: var(--charcoal); margin-bottom: 3px; }
+    
+    .issue-desc { font-size: 13px; color: var(--neutral-mid); line-height: 1.55; }
+    
+    .note-card {
+          background: rgba(194,117,64,0.07);
+          border: 1px solid rgba(194,117,64,0.2);
+          border-radius: 16px;
+          padding: 32px 36px;
+          max-width: 720px;
+        }
+    
+    .note-card-title { font-family: 'IBM Plex Serif', serif; font-size: 19px; font-weight: 500; color: var(--charcoal); margin-bottom: 10px; }
+    
+    .note-card-text { font-size: 14px; color: var(--neutral-mid); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/></svg>
+      <span class="nav-logo-text">Maria Zoffoli</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="/#chi-sono">Chi Sono</a></li>
+      <li><a href="/#servizi">Servizi</a></li>
+      <li><a href="/#contatti">Contatti</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="/#contatti" class="nav-book">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Prenota un Colloquio
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <a href="/" class="breadcrumb">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Torna alla home
+    </a>
+    <div class="page-header-inner">
+      <span class="page-tag">Il mio lavoro</span>
+      <h1 class="page-h1">A chi<br><em>mi rivolgo</em></h1>
+      <p class="page-lead">Lavoro con adulti, coppie e famiglie che attraversano momenti di difficoltà, cambiamento o che desiderano semplicemente stare meglio con se stessi e con gli altri.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CHI -->
+<section class="content-section bg-cream">
+  <div class="container">
+    <p class="section-label fade-up">Con chi lavoro</p>
+    <h2 class="section-h2 fade-up">Le persone<br>che accompagno</h2>
+    <p class="section-intro fade-up">Non esiste un "tipo" di persona che può beneficiare di un percorso psicologico. Chiunque si trovi a un punto di svolta o di difficoltà è il benvenuto.</p>
+
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <p class="audience-title">Adulti</p>
+        <p class="audience-desc">Uomini e donne di tutte le età che si confrontano con difficoltà emotive, relazionali, lavorative o di senso. Non è necessario avere una "diagnosi" per chiedere aiuto.</p>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <p class="audience-title">Coppie</p>
+        <p class="audience-desc">Partner che vivono difficoltà comunicative, crisi relazionali, problemi di intimità o che vogliono rafforzare il loro legame in una fase di cambiamento.</p>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <p class="audience-title">Famiglie</p>
+        <p class="audience-desc">Nuclei familiari che affrontano transizioni, conflitti generazionali, separazioni, o che desiderano costruire relazioni più sane e consapevoli tra i membri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMATICHE -->
+<section class="content-section bg-white">
+  <div class="container">
+    <p class="section-label fade-up">Le tematiche</p>
+    <h2 class="section-h2 fade-up">Di cosa<br>possiamo parlare</h2>
+    <p class="section-intro fade-up">Non c'è un argomento "troppo piccolo" o "troppo grande". Tutto ciò che pesa o che ti blocca merita attenzione.</p>
+
+    <div class="issues-grid">
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Ansia e preoccupazioni croniche</p>
+          <p class="issue-desc">Pensieri ricorrenti, tensione costante, difficoltà a rilassarsi o a staccare la mente.</p>
+        </div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Umore basso e depressione</p>
+          <p class="issue-desc">Senso di vuoto, perdita di interesse, stanchezza emotiva o difficoltà a trovare senso nelle cose.</p>
+        </div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Difficoltà sessuali</p>
+          <p class="issue-desc">Dolore, blocchi, insoddisfazione, desiderio assente o discrepante tra i partner.</p>
+        </div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Crisi di coppia</p>
+          <p class="issue-desc">Litigi frequenti, distanza emotiva, tradimenti, comunicazione bloccata o scelte difficili da condividere.</p>
+        </div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Lutti e perdite</p>
+          <p class="issue-desc">Elaborazione della perdita di una persona cara, di una relazione, di un ruolo o di un progetto di vita.</p>
+        </div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Transizioni di vita</p>
+          <p class="issue-desc">Separazioni, nuovi lavori, trasferimenti, maternità, pensionamento: i cambiamenti che spiazzano.</p>
+        </div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Bassa autostima</p>
+          <p class="issue-desc">Difficoltà a riconoscere il proprio valore, dipendenza dal giudizio degli altri, autocritica eccessiva.</p>
+        </div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-dot"></div>
+        <div>
+          <p class="issue-title">Genitorialità</p>
+          <p class="issue-desc">Difficoltà nel ruolo genitoriale, conflitti con i figli, sostegno nelle fasi evolutive più sfidanti.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTA -->
+<section class="content-section bg-warm">
+  <div class="container">
+    <p class="section-label fade-up">Una precisazione</p>
+    <h2 class="section-h2 fade-up">Quando è meglio<br>rivolgersi altrove</h2>
+    <p class="section-intro fade-up">La trasparenza fa parte del mio approccio. Voglio che tu possa fare la scelta migliore per te.</p>
+
+    <div class="note-card fade-up">
+      <p class="note-card-title">In alcune situazioni è opportuno un supporto diverso</p>
+      <p class="note-card-text">Lavoro principalmente con adulti in condizioni non acute. In presenza di patologie psichiatriche gravi che richiedono trattamento farmacologico, crisi acute o situazioni di emergenza, ti indirizzerò verso i servizi più adatti — come il Centro di Salute Mentale o uno psichiatra — eventualmente lavorando in modo integrato con altri professionisti. Non opero in isolamento: la rete di cura è sempre la soluzione migliore per le situazioni complesse.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <p class="cta-band-title">Ti riconosci in qualcosa?</p>
+  <p class="cta-band-sub">Scrivimi o chiamami. Il primo colloquio è conoscitivo e senza impegno.</p>
+  <a href="/#contatti" class="btn-light">Contattami</a>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-mark">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/></svg>
+          <span class="footer-brand-name">Maria Zoffoli</span>
+        </div>
+        <p class="footer-tagline">Psicologa, Sessuologa Clinica e Specializzanda in Psicoterapia Sistemico-Relazionale.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Naviga</p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#chi-sono">Chi Sono</a></li>
+          <li><a href="/#servizi">Servizi</a></li>
+          <li><a href="/#contatti">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Approfondimenti</p>
+        <ul class="footer-links">
+          <li><a href="/esperienze-competenze.html">Esperienze e competenze</a></li>
+          <li><a href="/come-lavoro.html">Come lavoro</a></li>
+          <li><a href="/a-chi-mi-rivolgo.html">A chi mi rivolgo</a></li>
+          <li><a href="/percorso-formativo.html">Percorso formativo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social-icons">
+        <a href="#" class="footer-social-icon" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="mailto:maria.zoffoli.psicologa@gmail.com" class="footer-social-icon" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="tel:+393456306196" class="footer-social-icon" aria-label="Telefono"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+      <p class="footer-copy">Copyright 2025 Dott.ssa Maria Zoffoli. Tutti i diritti riservati.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    var nav = document.querySelector('.site-nav');
+    window.addEventListener('scroll', function() { nav.classList.toggle('is-scrolled', window.scrollY > 10); }, { passive: true });
+  })();
+  (function() {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up, .audience-card, .issue-item').forEach(function(el) { obs.observe(el); });
+  })();
+</script>
+</body>
+</html>

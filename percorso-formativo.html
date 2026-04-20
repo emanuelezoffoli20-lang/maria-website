@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percorso Formativo — Dott.ssa Maria Zoffoli</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z' fill='%23A1A16A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* page-specific */
+    .nav-logo-text { font-family: 'IBM Plex Serif', serif; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    
+    .degree-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+    
+    .degree-card {
+          background: #fff;
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 32px 28px;
+          position: relative;
+          overflow: hidden;
+          opacity: 0;
+          transform: translateY(24px);
+          transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .degree-card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 3px;
+          background: var(--rust);
+          opacity: 0.6;
+        }
+    
+    .degree-card.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .degree-card:nth-child(1) { transition-delay: 0s; }
+    
+    .degree-card:nth-child(2) { transition-delay: 0.12s; }
+    
+    .degree-card:nth-child(3) { transition-delay: 0.24s; }
+    
+    .degree-year { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--rust); margin-bottom: 10px; text-transform: uppercase; }
+    
+    .degree-title { font-family: 'IBM Plex Serif', serif; font-size: 18px; font-weight: 500; color: var(--charcoal); margin-bottom: 6px; line-height: 1.3; }
+    
+    .degree-inst { font-size: 13px; color: var(--neutral-mid); margin-bottom: 14px; }
+    
+    .degree-desc { font-size: 13.5px; color: var(--neutral-mid); line-height: 1.65; }
+    
+    .timeline {
+          display: flex;
+          flex-direction: column;
+          position: relative;
+          max-width: 820px;
+        }
+    
+    .timeline::before {
+          content: '';
+          position: absolute;
+          left: 108px;
+          top: 0; bottom: 0;
+          width: 1px;
+          background: var(--border);
+        }
+    
+    .timeline-item {
+          display: grid;
+          grid-template-columns: 120px 1fr;
+          gap: 32px;
+          padding: 28px 0;
+          border-bottom: 1px solid var(--border);
+          opacity: 0;
+          transform: translateY(20px);
+          transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .timeline-item:last-child { border-bottom: none; }
+    
+    .timeline-item.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .timeline-item:nth-child(1) { transition-delay: 0s; }
+    
+    .timeline-item:nth-child(2) { transition-delay: 0.1s; }
+    
+    .timeline-item:nth-child(3) { transition-delay: 0.2s; }
+    
+    .timeline-item:nth-child(4) { transition-delay: 0.3s; }
+    
+    .timeline-item:nth-child(5) { transition-delay: 0.4s; }
+    
+    .timeline-year { font-size: 13px; font-weight: 600; color: var(--rust); padding-top: 4px; text-align: right; padding-right: 28px; }
+    
+    .timeline-dot { position: absolute; left: 100px; width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 2px solid var(--rust); margin-top: 4px; }
+    
+    .timeline-content { position: relative; }
+    
+    .timeline-title { font-family: 'IBM Plex Serif', serif; font-size: 17px; font-weight: 500; color: var(--charcoal); margin-bottom: 4px; }
+    
+    .timeline-org { font-size: 13px; color: var(--rust); font-weight: 500; margin-bottom: 6px; }
+    
+    .timeline-desc { font-size: 13.5px; color: var(--neutral-mid); line-height: 1.6; }
+    
+    .albo-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          background: rgba(194,117,64,0.08);
+          border: 1px solid rgba(194,117,64,0.25);
+          border-radius: 14px;
+          padding: 18px 24px;
+        }
+    
+    .albo-badge-icon {
+          width: 44px;
+          height: 44px;
+          background: var(--rust);
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+    
+    .albo-badge-text { font-size: 14px; color: var(--charcoal); line-height: 1.5; }
+    
+    .albo-badge-text strong { font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/></svg>
+      <span class="nav-logo-text">Maria Zoffoli</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="/#chi-sono">Chi Sono</a></li>
+      <li><a href="/#servizi">Servizi</a></li>
+      <li><a href="/#contatti">Contatti</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="/#contatti" class="nav-book">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Prenota un Colloquio
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <a href="/" class="breadcrumb">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Torna alla home
+    </a>
+    <div class="page-header-inner">
+      <span class="page-tag">Formazione</span>
+      <h1 class="page-h1">Percorso<br><em>formativo</em></h1>
+      <p class="page-lead">Un cammino di studi rigoroso e appassionato, costruito nel tempo con dedizione, aggiornato costantemente per garantirti la migliore cura possibile.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LAUREE -->
+<section class="content-section bg-cream">
+  <div class="container">
+    <p class="section-label fade-up">Titoli accademici</p>
+    <h2 class="section-h2 fade-up">Le basi del<br>mio sapere</h2>
+    <p class="section-intro fade-up">Il percorso universitario ha costruito le fondamenta teoriche e metodologiche su cui si poggia ogni mio intervento clinico.</p>
+
+    <div class="degree-grid">
+      <div class="degree-card">
+        <p class="degree-year">2016 — 2019</p>
+        <p class="degree-title">Laurea Triennale in Scienze e Tecniche Psicologiche</p>
+        <p class="degree-inst">Università di Bologna</p>
+        <p class="degree-desc">Fondamenti di psicologia generale, dello sviluppo, clinica e sociale. Tesi sperimentale sul benessere relazionale in età adulta.</p>
+      </div>
+
+      <div class="degree-card">
+        <p class="degree-year">2019 — 2022</p>
+        <p class="degree-title">Laurea Magistrale in Psicologia Clinica</p>
+        <p class="degree-inst">Università di Bologna — 110/110 con lode</p>
+        <p class="degree-desc">Approfondimento clinico con focus su psicopatologia, psicoterapia, neuropsicologia e psicologia della sessualità. Tesi sulla sessuologia sistemica.</p>
+      </div>
+
+      <div class="degree-card">
+        <p class="degree-year">2022 — in corso</p>
+        <p class="degree-title">Specializzazione in Psicoterapia Sistemico-Relazionale</p>
+        <p class="degree-inst">Istituto di Terapia Familiare di Bologna</p>
+        <p class="degree-desc">Quattro anni di formazione post-lauream con supervisione clinica individuale e di gruppo, tirocinio intensivo e approfondimenti teorici sul modello sistemico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALIZZAZIONI -->
+<section class="content-section bg-white">
+  <div class="container">
+    <p class="section-label fade-up">Specializzazioni</p>
+    <h2 class="section-h2 fade-up">Formazione<br>specialistica</h2>
+    <p class="section-intro fade-up">Oltre al percorso universitario, ho costruito una formazione specialistica approfondita in sessuologia e nei principali approcci terapeutici.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2022 — 2024<div class="timeline-dot" style="position:absolute;right:-20px;top:4px;"></div></div>
+        <div class="timeline-content">
+          <p class="timeline-title">Master in Sessuologia Clinica</p>
+          <p class="timeline-org">ISSM — Istituto Italiano di Sessuologia Scientifica</p>
+          <p class="timeline-desc">Formazione avanzata sulla sessualità umana, disfunzioni sessuali, identità di genere e orientamento sessuale. Approccio biopsicosociale integrato.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2021 — 2023</div>
+        <div class="timeline-content">
+          <p class="timeline-title">Corso avanzato in Terapia di Coppia</p>
+          <p class="timeline-org">Centro Milanese di Terapia della Famiglia</p>
+          <p class="timeline-desc">Formazione specifica sull'intervento con le coppie: gestione del conflitto, comunicazione relazionale, sessualità di coppia e crisi del legame.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-content">
+          <p class="timeline-title">Trauma-Informed Care</p>
+          <p class="timeline-org">Formazione residenziale — Firenze</p>
+          <p class="timeline-desc">Approcci evidence-based per il lavoro con persone che hanno vissuto esperienze traumatiche: EMDR di base, principi del modello polivagale.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+          <p class="timeline-title">Genitorialità e ciclo di vita familiare</p>
+          <p class="timeline-org">Centro Studi Famiglia, Bologna</p>
+          <p class="timeline-desc">Semestrale su supporto alla genitorialità, adolescenza, adozione e intervento psicologico nelle famiglie in transizione.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">Continuo</div>
+        <div class="timeline-content">
+          <p class="timeline-title">Supervisione clinica individuale e di gruppo</p>
+          <p class="timeline-org">Supervisione continuativa con psicoterapeuta senior</p>
+          <p class="timeline-desc">Supervisione regolare dei casi clinici con professionisti esperti, fondamentale per la qualità e sicurezza del lavoro terapeutico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALBO -->
+<section class="content-section bg-warm">
+  <div class="container">
+    <p class="section-label fade-up">Iscrizione professionale</p>
+    <h2 class="section-h2 fade-up">Riconoscimento<br>ufficiale</h2>
+    <p class="section-intro fade-up">L'iscrizione all'Albo garantisce che la mia attività sia svolta nel pieno rispetto delle norme deontologiche e della legge italiana.</p>
+
+    <div class="albo-badge fade-up">
+      <div class="albo-badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4" stroke-width="2"/></svg>
+      </div>
+      <div class="albo-badge-text">
+        <strong>Iscritta all'Albo degli Psicologi dell'Emilia-Romagna</strong><br>
+        Sezione A — n. 12547 A · Abilitata all'esercizio della professione di Psicologa
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <p class="cta-band-title">Una formazione al tuo servizio</p>
+  <p class="cta-band-sub">Ogni anno di studio è pensato per poterti offrire il miglior supporto possibile.</p>
+  <a href="/#contatti" class="btn-light">Prenota un colloquio</a>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-mark">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/></svg>
+          <span class="footer-brand-name">Maria Zoffoli</span>
+        </div>
+        <p class="footer-tagline">Psicologa, Sessuologa Clinica e Specializzanda in Psicoterapia Sistemico-Relazionale.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Naviga</p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#chi-sono">Chi Sono</a></li>
+          <li><a href="/#servizi">Servizi</a></li>
+          <li><a href="/#contatti">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Approfondimenti</p>
+        <ul class="footer-links">
+          <li><a href="/esperienze-competenze.html">Esperienze e competenze</a></li>
+          <li><a href="/come-lavoro.html">Come lavoro</a></li>
+          <li><a href="/a-chi-mi-rivolgo.html">A chi mi rivolgo</a></li>
+          <li><a href="/percorso-formativo.html">Percorso formativo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social-icons">
+        <a href="#" class="footer-social-icon" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="mailto:maria.zoffoli.psicologa@gmail.com" class="footer-social-icon" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="tel:+393456306196" class="footer-social-icon" aria-label="Telefono"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+      <p class="footer-copy">Copyright 2025 Dott.ssa Maria Zoffoli. Tutti i diritti riservati.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    var nav = document.querySelector('.site-nav');
+    window.addEventListener('scroll', function() { nav.classList.toggle('is-scrolled', window.scrollY > 10); }, { passive: true });
+  })();
+  (function() {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up, .degree-card, .timeline-item').forEach(function(el) { obs.observe(el); });
+  })();
+</script>
+</body>
+</html>

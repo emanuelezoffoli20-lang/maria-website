@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servizi — 10 Sfondi Gradiente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #f4efe6;
+      --warm-white: #faf7f3;
+      --rust: #c27540;
+      --rust-dark: #8f4e20;
+      --rust-light: #e8c4a0;
+      --rust-pale: #f5e9d8;
+      --charcoal: #1c1a18;
+      --sage: #859871;
+      --sage-light: #d4dbc8;
+      --sage-dark: #4a5c38;
+      --neutral-mid: #6b6560;
+      --border: #e4dbd0;
+    }
+    body { font-family: 'IBM Plex Sans', sans-serif; color: var(--charcoal); background: #fff; }
+
+    .demo-nav {
+      background: var(--charcoal); color: #fff; padding: 14px 32px;
+      font-size: 11px; letter-spacing: 0.05em;
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .demo-nav strong { color: var(--rust-light); font-size: 12px; }
+    .demo-nav a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    .demo-nav a:hover { color: #fff; }
+
+    /* ── Section label ── */
+    .demo-label {
+      text-align: center; padding: 10px;
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--charcoal); color: rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .demo-label span { background: var(--rust); color: #fff; border-radius: 4px; padding: 2px 8px; font-weight: 600; opacity: 1; }
+
+    /* ── Shared section layout ── */
+    .srv { padding: 96px 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 64px; }
+
+    .srv-heading {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 38px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.15;
+      margin-bottom: 48px;
+    }
+    .srv-heading em { font-style: italic; color: var(--rust); }
+
+    .srv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .srv-card {
+      border-radius: 24px; padding: 52px 48px 56px; min-height: 320px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: #fff; border: 1.5px solid var(--border);
+      position: relative; overflow: hidden; cursor: default;
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1),
+                  opacity 0.5s ease,
+                  box-shadow 0.5s ease,
+                  border-color 0.4s ease;
+    }
+    .srv-card::before {
+      content: ''; position: absolute; inset: 0; opacity: 0;
+      transition: opacity 0.5s ease; z-index: 0;
+    }
+    .srv-card-rust::before { background: linear-gradient(135deg, var(--rust) 0%, var(--rust-dark) 100%); }
+    .srv-card-sage::before { background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%); }
+
+    .srv-card.active::before { opacity: 1; }
+    .srv-card.active {
+      transform: scale(1.025); border-color: transparent; color: #fff;
+      box-shadow: 0 24px 56px rgba(28,26,24,0.18);
+    }
+    .srv-card.dimmed { opacity: 0.35; transform: scale(0.975); }
+    .srv-card > * { position: relative; z-index: 1; }
+
+    .srv-name {
+      font-family: 'IBM Plex Serif', serif; font-size: 26px; font-weight: 500;
+      line-height: 1.2; margin-bottom: 12px;
+    }
+    .srv-desc { font-size: 14px; color: var(--neutral-mid); line-height: 1.78; transition: color 0.4s; }
+    .srv-card.active .srv-desc { color: rgba(255,255,255,0.65); }
+    .srv-extra {
+      font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,0.55);
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.16,1,0.3,1), margin-top 0.4s;
+    }
+    .srv-card.active .srv-extra { max-height: 120px; margin-top: 18px; }
+
+    /* ════════════════════════════════════════════
+       10 GRADIENT BACKGROUNDS  (applied to .srv)
+       ════════════════════════════════════════════ */
+
+    /* G1 — Warm-white: entrata morbida (stesso stile Chi Sono) */
+    .g1 { background: linear-gradient(to bottom,
+      #fff 0%,
+      var(--warm-white) 30%,
+      var(--warm-white) 70%,
+      #fff 100%); }
+
+    /* G2 — Cream centrato, bianco sui bordi */
+    .g2 { background: linear-gradient(to bottom,
+      #fff 0%,
+      var(--cream) 35%,
+      var(--cream) 65%,
+      #fff 100%); }
+
+    /* G3 — Sage-light soffuso, uscita rapida */
+    .g3 { background: linear-gradient(to bottom,
+      #fff 0%,
+      var(--sage-light) 40%,
+      var(--sage-light) 60%,
+      #fff 88%,
+      #fff 100%); }
+
+    /* G4 — Rust-pale delicato, entrata e uscita asimmetrica */
+    .g4 { background: linear-gradient(to bottom,
+      #fff 0%,
+      var(--rust-pale) 45%,
+      var(--rust-pale) 72%,
+      #fff 92%,
+      #fff 100%); }
+
+    /* G5 — Radiale ellittico: macchia centrale warm-white */
+    .g5 { background:
+      radial-gradient(ellipse 80% 70% at 50% 50%, var(--warm-white) 0%, transparent 75%),
+      #fff; }
+
+    /* G6 — Radiale centrato in alto, cream scende */
+    .g6 { background:
+      radial-gradient(ellipse 100% 80% at 50% 0%, var(--cream) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, var(--cream) 0%, transparent 60%),
+      #fff; }
+
+    /* G7 — Diagonale: warm-white angolo sinistro, trasparente a destra */
+    .g7 { background:
+      radial-gradient(ellipse 70% 90% at 15% 50%, var(--warm-white) 0%, transparent 70%),
+      radial-gradient(ellipse 70% 90% at 85% 50%, var(--warm-white) 0%, transparent 70%),
+      #fff; }
+
+    /* G8 — Cream + sage: doppia banda tematica */
+    .g8 { background: linear-gradient(to bottom,
+      #fff 0%,
+      var(--cream) 25%,
+      var(--sage-light) 50%,
+      var(--cream) 75%,
+      #fff 100%); }
+
+    /* G9 — Rust-pale + warm-white: caldo e morbido */
+    .g9 { background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, var(--rust-pale) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 80% at 80% 50%, var(--warm-white) 0%, transparent 65%),
+      #fff; }
+
+    /* G10 — Multi-layer: cream base + sage e rust agli angoli */
+    .g10 { background:
+      radial-gradient(ellipse 55% 55% at 0% 0%, var(--sage-light) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 55% at 100% 100%, var(--rust-pale) 0%, transparent 60%),
+      linear-gradient(to bottom, #fff 0%, var(--cream) 40%, var(--cream) 60%, #fff 100%); }
+  </style>
+</head>
+<body>
+
+<div class="demo-nav">
+  <strong>SERVIZI — 10 sfondi gradiente</strong>
+  <a href="#g1">G1</a><a href="#g2">G2</a><a href="#g3">G3</a><a href="#g4">G4</a><a href="#g5">G5</a>
+  <a href="#g6">G6</a><a href="#g7">G7</a><a href="#g8">G8</a><a href="#g9">G9</a><a href="#g10">G10</a>
+</div>
+
+<!-- G1 -->
+<div class="demo-label" id="g1"><span>G1</span> Warm-white lineare — entrata morbida, stesso stile sezione Chi Sono</div>
+<section class="srv g1" data-grid="grid1">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G2 -->
+<div class="demo-label" id="g2"><span>G2</span> Cream centrato — più caldo, stesso ingresso e uscita</div>
+<section class="srv g2" data-grid="grid2">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G3 -->
+<div class="demo-label" id="g3"><span>G3</span> Sage-light lineare — verde soffuso, uscita rapida</div>
+<section class="srv g3" data-grid="grid3">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G4 -->
+<div class="demo-label" id="g4"><span>G4</span> Rust-pale — tonalità calda, entrata e uscita asimmetrica</div>
+<section class="srv g4" data-grid="grid4">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G5 -->
+<div class="demo-label" id="g5"><span>G5</span> Radiale ellittico centrato — macchia warm-white al centro</div>
+<section class="srv g5" data-grid="grid5">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G6 -->
+<div class="demo-label" id="g6"><span>G6</span> Radiale doppio — cream entra dall'alto e dal basso, centro bianco</div>
+<section class="srv g6" data-grid="grid6">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G7 -->
+<div class="demo-label" id="g7"><span>G7</span> Radiale laterale — warm-white sui lati, bianco al centro</div>
+<section class="srv g7" data-grid="grid7">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G8 -->
+<div class="demo-label" id="g8"><span>G8</span> Cream + sage-light — doppia banda, transizione tematica</div>
+<section class="srv g8" data-grid="grid8">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G9 -->
+<div class="demo-label" id="g9"><span>G9</span> Rust-pale + warm-white laterali — una sfumatura per card</div>
+<section class="srv g9" data-grid="grid9">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- G10 -->
+<div class="demo-label" id="g10"><span>G10</span> Multi-layer — sage angolo alto-sx, rust angolo basso-dx, cream base</div>
+<section class="srv g10" data-grid="grid10">
+  <div class="container">
+    <h2 class="srv-heading">I miei <em>servizi</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card srv-card-rust"><p class="srv-name">Cura Personalizzata</p><p class="srv-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p><p class="srv-extra">Non esiste un modello unico. Il mio approccio mi permette di leggere la tua situazione nella sua complessità.</p></div>
+      <div class="srv-card srv-card-sage"><p class="srv-name">100% Riservato</p><p class="srv-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p><p class="srv-extra">Tutto ciò che condividi rimane tra noi. Spazio fisico o virtuale pensato per garantirti massima riservatezza.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.srv-grid').forEach(function(grid) {
+    var cards = grid.querySelectorAll('.srv-card');
+    cards.forEach(function(card, idx) {
+      card.addEventListener('mouseenter', function() {
+        cards.forEach(function(c) { c.classList.remove('active', 'dimmed'); });
+        card.classList.add('active');
+        cards[1 - idx].classList.add('dimmed');
+      });
+      card.addEventListener('mouseleave', function() {
+        cards.forEach(function(c) { c.classList.remove('active', 'dimmed'); });
+      });
+    });
+  });
+</script>
+</body>
+</html>

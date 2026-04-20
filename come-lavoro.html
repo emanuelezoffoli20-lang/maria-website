@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Come Lavoro — Dott.ssa Maria Zoffoli</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z' fill='%23A1A16A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* page-specific */
+    .steps-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+        }
+    
+    .step-card {
+          background: var(--warm-white);
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 36px 36px 32px;
+          position: relative;
+          opacity: 0;
+          transform: translateY(24px);
+          transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .step-card.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .step-card:nth-child(1) { transition-delay: 0s; }
+    
+    .step-card:nth-child(2) { transition-delay: 0.12s; }
+    
+    .step-card:nth-child(3) { transition-delay: 0.24s; }
+    
+    .step-card:nth-child(4) { transition-delay: 0.36s; }
+    
+    .step-num {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 42px;
+          font-weight: 400;
+          color: rgba(194,117,64,0.18);
+          line-height: 1;
+          margin-bottom: 18px;
+        }
+    
+    .step-title {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 20px;
+          font-weight: 500;
+          color: var(--charcoal);
+          margin-bottom: 10px;
+        }
+    
+    .step-desc {
+          font-size: 14px;
+          color: var(--neutral-mid);
+          line-height: 1.7;
+        }
+    
+    .principles-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          max-width: 760px;
+        }
+    
+    .principle-item {
+          display: flex;
+          gap: 24px;
+          padding: 28px 0;
+          border-bottom: 1px solid var(--border);
+          opacity: 0;
+          transform: translateY(20px);
+          transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .principle-item:last-child { border-bottom: none; }
+    
+    .principle-item.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .principle-item:nth-child(1) { transition-delay: 0s; }
+    
+    .principle-item:nth-child(2) { transition-delay: 0.1s; }
+    
+    .principle-item:nth-child(3) { transition-delay: 0.2s; }
+    
+    .principle-item:nth-child(4) { transition-delay: 0.3s; }
+    
+    .principle-item:nth-child(5) { transition-delay: 0.4s; }
+    
+    .principle-icon {
+          width: 44px;
+          height: 44px;
+          background: rgba(194,117,64,0.1);
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+    
+    .principle-title {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 18px;
+          font-weight: 500;
+          color: var(--charcoal);
+          margin-bottom: 6px;
+        }
+    
+    .principle-desc {
+          font-size: 14px;
+          color: var(--neutral-mid);
+          line-height: 1.65;
+        }
+    
+    .modality-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+    
+    .modality-card {
+          background: #fff;
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 36px;
+          opacity: 0;
+          transform: translateY(20px);
+          transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .modality-card.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .modality-card:nth-child(1) { transition-delay: 0s; }
+    
+    .modality-card:nth-child(2) { transition-delay: 0.15s; }
+    
+    .modality-title { font-family: 'IBM Plex Serif', serif; font-size: 22px; font-weight: 500; color: var(--charcoal); margin-bottom: 10px; }
+    
+    .modality-sub { font-size: 13px; color: var(--rust); font-weight: 500; margin-bottom: 14px; }
+    
+    .modality-desc { font-size: 14px; color: var(--neutral-mid); line-height: 1.7; }
+    
+    .modality-detail-list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 16px;
+        }
+    
+    .modality-detail-list li {
+          font-size: 13.5px;
+          color: var(--neutral-mid);
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+        }
+    
+    .modality-detail-list li::before {
+          content: '';
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background: var(--rust);
+          flex-shrink: 0;
+          margin-top: 7px;
+        }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/></svg>
+      <span class="nav-logo-text">Maria Zoffoli</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="/#chi-sono">Chi Sono</a></li>
+      <li><a href="/#servizi">Servizi</a></li>
+      <li><a href="/#contatti">Contatti</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="/#contatti" class="nav-book">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Prenota un Colloquio
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <a href="/" class="breadcrumb">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Torna alla home
+    </a>
+    <div class="page-header-inner">
+      <span class="page-tag">Il mio approccio</span>
+      <h1 class="page-h1">Come<br><em>lavoro</em></h1>
+      <p class="page-lead">Un approccio sistemico e relazionale, fondato sull'ascolto profondo e sul rispetto dei tuoi tempi. Ogni percorso è costruito su misura, perché ogni storia è unica.</p>
+    </div>
+  </div>
+</div>
+
+<!-- COME INIZIA -->
+<section class="content-section bg-cream">
+  <div class="container">
+    <p class="section-label fade-up">Il primo passo</p>
+    <h2 class="section-h2 fade-up">Come si svolge<br>un percorso con me</h2>
+    <p class="section-intro fade-up">Dal primo contatto all'ultima seduta, ogni fase è pensata per metterti a tuo agio e permetterti di procedere con consapevolezza.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <p class="step-title">Il primo colloquio</p>
+        <p class="step-desc">Il primo incontro è conoscitivo e senza impegno. Ti ascolto, comprendo la tua situazione e ti spiego come potremmo lavorare insieme. Non si inizia nessun percorso senza che tu ti senta pronta.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <p class="step-title">La valutazione condivisa</p>
+        <p class="step-desc">Nelle prime sedute definiamo insieme gli obiettivi, esploriamo il contesto e costruiamo una cornice di lavoro chiara. Niente viene imposto: ogni decisione è presa insieme.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <p class="step-title">Il percorso</p>
+        <p class="step-desc">Le sedute si svolgono con cadenza concordata, solitamente settimanale o quindicinale. Nel tempo rivisutiamo gli obiettivi e adattiamo l'approccio alle tue esigenze che cambiano.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <p class="step-title">La conclusione</p>
+        <p class="step-desc">Il percorso si conclude quando hai raggiunto gli obiettivi o ti senti pronta. Non ci sono tempi fissi: la fine è un traguardo da costruire insieme, non qualcosa che viene deciso unilateralmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPI -->
+<section class="content-section bg-white">
+  <div class="container">
+    <p class="section-label fade-up">I miei principi</p>
+    <h2 class="section-h2 fade-up">Cosa guida<br>il mio lavoro</h2>
+    <p class="section-intro fade-up">Ogni sessione è informata da valori che non sono solo professionali, ma profondamente umani.</p>
+
+    <div class="principles-list">
+      <div class="principle-item">
+        <div class="principle-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div>
+          <p class="principle-title">Ascolto senza giudizio</p>
+          <p class="principle-desc">Non esiste una storia sbagliata. Ogni persona merita uno spazio in cui sentirsi accettata esattamente per come è, senza dover censurare o correggere nulla di sé.</p>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <p class="principle-title">Rispetto dei tuoi tempi</p>
+          <p class="principle-desc">Non esiste un ritmo "giusto" per crescere o guarire. Il cambiamento avviene quando sei pronta, e il mio compito è accompagnarti, non spingerti.</p>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <p class="principle-title">Riservatezza totale</p>
+          <p class="principle-desc">Tutto ciò che condividi rimane all'interno dello spazio terapeutico. Il segreto professionale è un obbligo deontologico, ma per me è prima di tutto un valore.</p>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div>
+          <p class="principle-title">Approccio basato sulle evidenze</p>
+          <p class="principle-desc">Il mio lavoro si fonda su modelli teorici validati dalla ricerca scientifica, integrati con la sensibilità relazionale che ogni situazione richiede.</p>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <p class="principle-title">Aggiornamento continuo</p>
+          <p class="principle-desc">Partecipo regolarmente a supervisioni, corsi e convegni per garantirti una pratica clinica sempre aggiornata e allineata con le ultime ricerche in psicologia e sessuologia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODALITÀ -->
+<section class="content-section bg-warm">
+  <div class="container">
+    <p class="section-label fade-up">Dove e come</p>
+    <h2 class="section-h2 fade-up">In presenza o online</h2>
+    <p class="section-intro fade-up">Puoi scegliere la modalità che si adatta meglio alla tua vita. Entrambe garantiscono lo stesso livello di qualità e cura.</p>
+
+    <div class="modality-grid">
+      <div class="modality-card">
+        <p class="modality-title">In presenza</p>
+        <p class="modality-sub">Studio a Bologna</p>
+        <p class="modality-desc">Ricevo nel mio studio in un ambiente caldo, riservato e pensato per metterti a tuo agio. Lo spazio fisico contribuisce a creare la giusta atmosfera di ascolto.</p>
+        <ul class="modality-detail-list">
+          <li>Sedute individuali, di coppia e familiari</li>
+          <li>Ambiente riservato e accogliente</li>
+          <li>Parcheggio disponibile nelle vicinanze</li>
+          <li>Accessibile con i mezzi pubblici</li>
+        </ul>
+      </div>
+
+      <div class="modality-card">
+        <p class="modality-title">Online</p>
+        <p class="modality-sub">Su tutto il territorio nazionale</p>
+        <p class="modality-desc">Le sedute online si svolgono via videochiamata su piattaforme sicure e conformi alla privacy. Puoi connetterti da casa, dall'ufficio o da qualunque luogo tu ti senta al sicuro.</p>
+        <ul class="modality-detail-list">
+          <li>Stessa qualità delle sedute in presenza</li>
+          <li>Piattaforme sicure e conformi al GDPR</li>
+          <li>Flessibilità di orario e luogo</li>
+          <li>Ideale per chi vive fuori Bologna</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <p class="cta-band-title">Inizia il tuo percorso</p>
+  <p class="cta-band-sub">Il primo colloquio è conoscitivo. Parliamo di te, senza impegno.</p>
+  <a href="/#contatti" class="btn-light">Prenota ora</a>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-mark">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/></svg>
+          <span class="footer-brand-name">Maria Zoffoli</span>
+        </div>
+        <p class="footer-tagline">Psicologa, Sessuologa Clinica e Specializzanda in Psicoterapia Sistemico-Relazionale.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Naviga</p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#chi-sono">Chi Sono</a></li>
+          <li><a href="/#servizi">Servizi</a></li>
+          <li><a href="/#contatti">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Approfondimenti</p>
+        <ul class="footer-links">
+          <li><a href="/esperienze-competenze.html">Esperienze e competenze</a></li>
+          <li><a href="/come-lavoro.html">Come lavoro</a></li>
+          <li><a href="/a-chi-mi-rivolgo.html">A chi mi rivolgo</a></li>
+          <li><a href="/percorso-formativo.html">Percorso formativo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social-icons">
+        <a href="#" class="footer-social-icon" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="footer-social-icon" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="mailto:maria.zoffoli.psicologa@gmail.com" class="footer-social-icon" aria-label="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="tel:+393456306196" class="footer-social-icon" aria-label="Telefono">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+      <p class="footer-copy">Copyright 2025 Dott.ssa Maria Zoffoli. Tutti i diritti riservati.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    var nav = document.querySelector('.site-nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('is-scrolled', window.scrollY > 10);
+    }, { passive: true });
+  })();
+  (function() {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up, .step-card, .principle-item, .modality-card').forEach(function(el) { obs.observe(el); });
+  })();
+</script>
+</body>
+</html>

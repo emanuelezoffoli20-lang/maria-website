@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dott.ssa Maria Zoffoli — Psicologa &amp; Sessuologa Clinica</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z' fill='%23A1A16A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* page-specific */
+    :root {
+          --cream: #faf7f3;
+          --warm-white: #f4efe6;
+          --rust: #c27540;
+          --forest: #3a4e26;
+          --charcoal: #1c1a18;
+          --sage: #8a9c6a;
+          --brown-cta: #5c3520;
+          --neutral-mid: #6b6560;
+          --neutral-light: #a09890;
+          --border: #e4dbd0;
+          --card-bg: #ffffff;
+        }
+    
+    .site-nav {
+          background: #fff;
+          position: fixed;
+          width: 100%;
+          top: 0;
+          z-index: 999;
+          transition: box-shadow 0.3s ease;
+        }
+    
+    .nav-menu a {
+          font-family: 'IBM Plex Sans', sans-serif;
+          font-size: 15px;
+          font-weight: 500;
+          color: var(--charcoal);
+          text-decoration: none;
+          opacity: 0.72;
+          white-space: nowrap;
+          transition: opacity 0.2s ease, color 0.2s ease;
+        }
+    
+    .nav-book {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          background: var(--rust);
+          color: #fff;
+          padding: 9px 18px;
+          border-radius: 100px;
+          font-family: 'IBM Plex Sans', sans-serif;
+          font-size: 13.5px;
+          font-weight: 500;
+          text-decoration: none;
+          transition: background 0.2s ease;
+        }
+    
+    .nav-phone {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 13px;
+          color: var(--neutral-mid);
+          text-decoration: none;
+          opacity: 0.8;
+          transition: opacity 0.15s ease;
+        }
+    
+    .nav-phone:hover { opacity: 1; }
+    
+    .nav-cart {
+          color: var(--charcoal);
+          opacity: 0.65;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+        }
+    
+    .hero {
+          background: #fff;
+          padding: 10px 64px 64px;
+        }
+    
+    .hero-card {
+          background: #f0ede8 url('/images/background-hero.webp') no-repeat right center / cover;
+          border-radius: 24px;
+          overflow: hidden;
+        }
+    
+    .hero-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0;
+          align-items: stretch;
+          height: calc(100vh - 68px - 74px);
+        }
+    
+    .hero-left {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: flex-start;
+          padding: 64px 48px 60px 64px;
+        }
+    
+    .hero-top { display: flex; flex-direction: column; align-items: flex-start; }
+    
+    .hero-rating {}
+    
+    .hero-h1 {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 52px;
+          font-weight: 400;
+          line-height: 1.12;
+          letter-spacing: -0.025em;
+          color: var(--charcoal);
+          margin-bottom: 18px;
+        }
+    
+    .hero-sub {
+          font-size: 15px;
+          color: var(--neutral-mid);
+          line-height: 1.65;
+          max-width: 360px;
+          margin-bottom: 22px;
+        }
+    
+    .btn-dark {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: var(--rust);
+          color: #fff;
+          padding: 11px 20px;
+          border-radius: 100px;
+          font-size: 14px;
+          font-weight: 500;
+          text-decoration: none;
+          transition: background 0.15s ease;
+        }
+    
+    .btn-dark:hover { background: #a86232; }
+    
+    .btn-dark .arrow-wrap {
+          width: 22px;
+          height: 22px;
+          background: rgba(255,255,255,0.14);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          transition: transform 0.3s ease;
+        }
+    
+    .btn-dark:hover .arrow-wrap {
+          transform: translateX(4px) translateY(-2px);
+        }
+    
+    .hero-rating {
+          margin-top: 22px;
+          background: #fff;
+          border-radius: 14px;
+          padding: 14px 18px;
+          display: inline-block;
+          box-shadow: 0 2px 16px rgba(28,26,24,0.06);
+        }
+    
+    .rating-row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 9px;
+        }
+    
+    .avatars {
+          display: flex;
+        }
+    
+    .av {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          border: 2px solid var(--cream);
+          overflow: hidden;
+          margin-right: -7px;
+          background: #ddd;
+        }
+    
+    .av:last-child { margin-right: 0; }
+    
+    .av img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .stars-rating {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        }
+    
+    .stars { display: flex; gap: 2px; }
+    
+    .star-svg {
+          width: 13px;
+          height: 13px;
+          fill: #d4811a;
+        }
+    
+    .rating-label {
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--charcoal);
+        }
+    
+    .rating-note {
+          font-size: 12px;
+          color: var(--neutral-light);
+          line-height: 1.55;
+          max-width: 230px;
+        }
+    
+    .hero-right {
+          position: relative;
+          display: flex;
+          align-items: stretch;
+          justify-content: flex-end;
+          overflow: hidden;
+        }
+    
+    .hero-blob {
+          position: absolute;
+          right: -40px;
+          bottom: -20px;
+          width: 460px;
+          height: 460px;
+          background: #e5ddd0;
+          border-radius: 50%;
+          z-index: 0;
+        }
+    
+    .hero-photo-wrap {
+          width: 100%;
+          height: 100%;
+        }
+    
+    .hero-img {
+          width: 100%;
+          height: 100%;
+          display: block;
+          object-fit: cover;
+          object-position: top center;
+        }
+    
+    .chi-sono-section {
+          background: linear-gradient(to bottom, #fff 0%, var(--warm-white) 65%, #fff 96%, #fff 100%);
+          padding: 96px 0 96px;
+        }
+    
+    .chi-sono-heading {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 44px;
+          font-weight: 500;
+          line-height: 1.08;
+          letter-spacing: -0.03em;
+          color: var(--charcoal);
+          text-align: center;
+          margin-bottom: 64px;
+        }
+    
+    .chi-sono-cols {
+          display: grid;
+          grid-template-columns: 3fr 2fr;
+          gap: 64px;
+          align-items: start;
+        }
+    
+    .chi-sono-quote {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 18px;
+          font-weight: 400;
+          font-style: italic;
+          color: var(--charcoal);
+          line-height: 1.55;
+          border-left: 2px solid var(--rust);
+          padding-left: 20px;
+          margin-bottom: 28px;
+          opacity: 0.85;
+        }
+    
+    .chi-sono-p {
+          font-size: 15px;
+          color: var(--neutral-mid);
+          line-height: 1.78;
+          margin-bottom: 16px;
+        }
+    
+    .chi-sono-cta { margin-top: 32px; }
+    
+    .chi-sono-creds {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+    
+    .cred-card {
+          background: #fff;
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 16px 18px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .cred-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 24px rgba(141,105,89,0.09);
+        }
+    
+    .cred-icon {
+          width: 40px;
+          height: 40px;
+          background: rgba(194,117,64,0.09);
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+    
+    .cred-label {
+          font-size: 10.5px;
+          font-weight: 600;
+          letter-spacing: 0.07em;
+          text-transform: uppercase;
+          color: var(--neutral-light);
+          margin-bottom: 2px;
+        }
+    
+    .cred-title {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 15px;
+          font-weight: 500;
+          color: var(--charcoal);
+          line-height: 1.3;
+        }
+    
+    .albo-note {
+          margin-top: 12px;
+          padding: 13px 16px;
+          background: rgba(194,117,64,0.06);
+          border-radius: 12px;
+          border: 1px solid rgba(194,117,64,0.16);
+          font-size: 12.5px;
+          color: var(--neutral-mid);
+          line-height: 1.6;
+        }
+    
+    .albo-note strong { color: var(--charcoal); font-weight: 600; }
+    
+    .gallery-section {
+          padding: 80px 0 64px;
+          background: var(--cream);
+        }
+    
+    .gallery-header {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          margin-bottom: 40px;
+        }
+    
+    .section-h2 {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 38px;
+          font-weight: 400;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+          color: var(--charcoal);
+          margin-bottom: 9px;
+        }
+    
+    .section-sub {
+          font-size: 14px;
+          color: var(--neutral-mid);
+          line-height: 1.65;
+          max-width: 340px;
+        }
+    
+    .btn-outline {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: var(--rust);
+          color: #fff;
+          padding: 11px 20px;
+          border-radius: 100px;
+          font-size: 13px;
+          font-weight: 500;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: background 0.15s ease;
+          flex-shrink: 0;
+        }
+    
+    .btn-outline:hover { background: #a86232; }
+    
+    .btn-outline .arrow-wrap {
+          width: 20px;
+          height: 20px;
+          background: rgba(255,255,255,0.14);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          transition: transform 0.3s ease;
+        }
+    
+    .btn-outline:hover .arrow-wrap {
+          transform: translateX(4px) translateY(-2px);
+        }
+    
+    .gallery-scroller {
+          overflow: hidden;
+          margin: 0 -32px;
+        }
+    
+    .gallery-track {
+          display: flex;
+          gap: 14px;
+          padding: 4px 32px;
+          width: max-content;
+          animation: scrollLeft 42s linear infinite;
+        }
+    
+    .gallery-track:hover { animation-play-state: paused; }
+    
+    @keyframes scrollLeft {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
+        }
+    
+    .gallery-img {
+          height: 260px;
+          width: auto;
+          border-radius: 16px;
+          display: block;
+          flex-shrink: 0;
+        }
+    
+    .services-section {
+          padding: 80px 0 100px;
+          background: #fff;
+          overflow: hidden;
+          position: relative;
+        }
+    
+    .service-content-wrapper {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto auto;
+          column-gap: 300px;
+          row-gap: 180px;
+          align-items: start;
+          position: relative;
+          z-index: 1;
+          padding: 0 1%;
+        }
+    
+    .rings-overlay {
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+          z-index: 0;
+          overflow: hidden;
+        }
+    
+    .rign-wrapper {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+    
+    .large-ring, .medium-ring, .small-ring, .xlarge-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #cfc5b5;
+        }
+    
+    .xlarge-ring { width: 1120px; height: 1120px; }
+    
+    .large-ring  { width: 900px;  height: 900px; }
+    
+    .medium-ring { width: 700px;  height: 700px; }
+    
+    .small-ring  { width: 556px;  height: 556px; }
+    
+    .title-2 {
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          width: 380px;
+        }
+    
+    .rings-h2 {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 44px;
+          font-weight: 500;
+          line-height: 1.15;
+          letter-spacing: -0.03em;
+          margin-bottom: 14px;
+          color: var(--charcoal);
+        }
+    
+    .rings-subtitle {
+          font-size: 14px;
+          color: var(--neutral-mid);
+          line-height: 1.7;
+        }
+    
+    .service-1 { grid-row: 1; grid-column: 1; position: relative; z-index: 1; }
+    
+    .service-2 { grid-row: 1; grid-column: 2; position: relative; z-index: 1; }
+    
+    .service-3 { grid-row: 2; grid-column: 1; position: relative; z-index: 1; }
+    
+    .service-4 { grid-row: 2; grid-column: 2; position: relative; z-index: 1; }
+    
+    .service-card {
+          background: var(--cream);
+          border-radius: 16px;
+          padding: 18px 28px;
+          text-decoration: none;
+          color: inherit;
+          display: flex;
+          flex-direction: column;
+          border: 1px solid var(--border);
+          position: relative;
+          overflow: hidden;
+          transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s ease, border-color 0.4s ease;
+          box-sizing: border-box;
+        }
+    
+    .service-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+          transition: opacity 0.45s ease;
+          z-index: 0;
+        }
+    
+    .service-1::before,
+        .service-4::before { background: linear-gradient(135deg, var(--rust) 0%, #8f4e20 100%); }
+    
+    .service-2::before,
+        .service-3::before { background: linear-gradient(135deg, var(--sage) 0%, #4a5c38 100%); }
+    
+    .service-card:hover::before { opacity: 1; }
+    
+    .service-card-arrow-wrap {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-end;
+          padding: 16px;
+          pointer-events: none;
+          z-index: 10;
+        }
+    
+    .service-card-arrow {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.15);
+          border: 1px solid rgba(255,255,255,0.25);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          transform: scale(0.7);
+          transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+          color: #fff;
+          flex-shrink: 0;
+        }
+    
+    .service-card:hover .service-card-arrow {
+          opacity: 1;
+          transform: scale(1);
+        }
+    
+    .service-1:hover,
+        .service-4:hover {
+          transform: translateY(-6px) scale(1.015);
+          box-shadow: 0 20px 48px rgba(194,117,64,0.28);
+          border-color: transparent;
+          color: #fff;
+        }
+    
+    .service-2:hover,
+        .service-3:hover {
+          transform: translateY(-6px) scale(1.015);
+          box-shadow: 0 20px 48px rgba(133,152,113,0.32);
+          border-color: transparent;
+          color: #fff;
+        }
+    
+    .service-card > * { position: relative; z-index: 1; }
+    
+    .service-card .service-title,
+        .service-card .service-excerpt {
+          transition: color 0.45s ease;
+        }
+    
+    .service-card:hover .service-title { color: #fff; }
+    
+    .service-card:hover .service-excerpt { color: rgba(255,255,255,0.72); }
+    
+    .service-card:hover .service-icon svg path,
+        .service-card:hover .service-icon svg circle,
+        .service-card:hover .service-icon svg rect,
+        .service-card:hover .service-icon svg polyline,
+        .service-card:hover .service-icon svg line {
+          stroke: rgba(255,255,255,0.75);
+          transition: stroke 0.45s ease;
+        }
+    
+    .service-icon { margin-bottom: 10px; }
+    
+    .service-icon svg path,
+        .service-icon svg circle,
+        .service-icon svg rect,
+        .service-icon svg polyline,
+        .service-icon svg line { transition: stroke 0.45s ease; }
+    
+    .service-content { display: flex; flex-direction: column; }
+    
+    .service-title {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 18px;
+          font-weight: 500;
+          margin-bottom: 7px;
+          color: var(--charcoal);
+        }
+    
+    .service-excerpt {
+          font-size: 13.5px;
+          color: var(--neutral-mid);
+          line-height: 1.6;
+        }
+    
+    .servizi-section {
+          background: linear-gradient(to bottom, #fff 0%, var(--warm-white) 65%, #fff 100%);
+          padding: 120px 0;
+        }
+    
+    .servizi-heading {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 38px;
+          font-weight: 500;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+          margin-bottom: 48px;
+          text-align: center;
+        }
+    
+    .servizi-heading em {
+          font-style: italic;
+          color: var(--rust);
+        }
+    
+    .servizi-cta {
+          text-align: center;
+          margin-top: 40px;
+        }
+    
+    .servizi-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+    
+    .servizi-card {
+          border-radius: 24px;
+          padding: 52px 48px 56px;
+          cursor: pointer;
+          min-height: 340px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          background: #fff;
+          border: 1.5px solid var(--border);
+          position: relative;
+          overflow: hidden;
+          transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.5s ease, box-shadow 0.5s ease, border-color 0.4s ease;
+        }
+    
+    .servizi-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+          transition: opacity 0.5s ease;
+          z-index: 0;
+        }
+    
+    .servizi-card-1::before {
+          background: linear-gradient(135deg, var(--rust) 0%, #8f4e20 100%);
+        }
+    
+    .servizi-card-2::before {
+          background: linear-gradient(135deg, var(--sage) 0%, #4a5c38 100%);
+        }
+    
+    .servizi-card.active::before { opacity: 1; }
+    
+    .servizi-card.active {
+          transform: scale(1.025);
+          box-shadow: 0 24px 56px rgba(28,26,24,0.18);
+          border-color: transparent;
+          color: #fff;
+        }
+    
+    .servizi-card.dimmed {
+          opacity: 0.35;
+          transform: scale(0.975);
+        }
+    
+    .servizi-card > * { position: relative; z-index: 1; }
+    
+    .servizi-card-name {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 28px;
+          font-weight: 500;
+          line-height: 1.2;
+          margin-bottom: 14px;
+          transition: color 0.4s;
+        }
+    
+    .servizi-card-desc {
+          font-size: 14px;
+          color: var(--neutral-mid);
+          line-height: 1.78;
+          transition: color 0.4s;
+        }
+    
+    .servizi-card.active .servizi-card-desc { color: rgba(255,255,255,0.65); }
+    
+    .servizi-card-extra {
+          font-size: 13.5px;
+          line-height: 1.75;
+          color: rgba(255,255,255,0.55);
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.55s cubic-bezier(0.16,1,0.3,1), margin-top 0.4s;
+        }
+    
+    .servizi-card.active .servizi-card-extra {
+          max-height: 120px;
+          margin-top: 20px;
+        }
+    
+    .faq-section {
+          padding: 0 64px 80px;
+          background: #fff;
+        }
+    
+    .faq-card {
+          background: var(--cream);
+          border-radius: 24px;
+          padding: 80px 72px 88px;
+        }
+    
+    .faq-title-wrap {
+          text-align: center;
+          max-width: 480px;
+          margin: 0 auto 52px;
+        }
+    
+    .faq-title-wrap .section-sub { margin-top: 10px; max-width: 100%; }
+    
+    .faq-inner {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 72px;
+          align-items: start;
+        }
+    
+    .faq-list {
+          border-top: 1px solid var(--border);
+        }
+    
+    .faq-item {
+          border-bottom: 1px solid var(--border);
+        }
+    
+    .faq-btn {
+          width: 100%;
+          background: none;
+          border: none;
+          padding: 20px 0;
+          text-align: left;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          font-family: 'IBM Plex Sans', sans-serif;
+          font-size: 14.5px;
+          font-weight: 500;
+          color: var(--charcoal);
+        }
+    
+    .faq-icon {
+          font-size: 20px;
+          color: var(--neutral-light);
+          line-height: 1;
+          transition: transform 0.2s ease;
+          flex-shrink: 0;
+        }
+    
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    
+    .faq-body {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.5s ease;
+        }
+    
+    .faq-item.open .faq-body { max-height: 200px; }
+    
+    .faq-text {
+          font-size: 13px;
+          color: var(--neutral-mid);
+          line-height: 1.65;
+          padding-bottom: 20px;
+        }
+    
+    .faq-img {
+          width: 100%;
+          aspect-ratio: 4/5;
+          object-fit: cover;
+          border-radius: 18px;
+          display: block;
+        }
+    
+    .cta-section {
+          background: #5c3520;
+          padding: 96px 0;
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+        }
+    
+    .cta-rings-overlay {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+          overflow: hidden;
+        }
+    
+    .cta-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid rgba(255,255,255,0.18);
+        }
+    
+    .cta-ring-1 { width: 556px;  height: 556px;  animation: cta-pulse 14s ease-in-out infinite; animation-delay: 0s; }
+    
+    .cta-ring-2 { width: 700px;  height: 700px;  animation: cta-pulse 14s ease-in-out infinite; animation-delay: 1.5s; }
+    
+    .cta-ring-3 { width: 900px;  height: 900px;  animation: cta-pulse 14s ease-in-out infinite; animation-delay: 3s; }
+    
+    .cta-ring-4 { width: 1120px; height: 1120px; animation: cta-pulse 14s ease-in-out infinite; animation-delay: 4.5s; }
+    
+    @keyframes cta-pulse {
+          0%, 100% { transform: scale(1);    opacity: 1; }
+          50%       { transform: scale(1.01); opacity: 0.7; }
+        }
+    
+    .cta-orbit-dot {
+          position: absolute;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.22);
+          transform: translate(-50%, -50%);
+          pointer-events: none;
+        }
+    
+    .cta-orbit-dot.sm { width: 5px;  height: 5px; }
+    
+    .cta-orbit-dot.md { width: 8px;  height: 8px; }
+    
+    .cta-orbit-dot.lg { width: 12px; height: 12px; }
+    
+    .cta-body {
+          position: relative;
+          z-index: 2;
+        }
+    
+    .cta-h2 {
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 46px;
+          font-weight: 400;
+          color: #fff;
+          margin-bottom: 12px;
+          letter-spacing: -0.02em;
+        }
+    
+    .cta-h2 em {
+          color: #d4a47a;
+          font-style: italic;
+        }
+    
+    .cta-sub {
+          font-size: 14px;
+          color: rgba(255,255,255,0.58);
+          line-height: 1.65;
+          margin-bottom: 36px;
+        }
+    
+    .btn-white {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: #fff;
+          color: #5c3520;
+          padding: 12px 24px;
+          border-radius: 100px;
+          font-size: 14px;
+          font-weight: 600;
+          text-decoration: none;
+          transition: opacity 0.15s;
+        }
+    
+    .btn-white:hover { opacity: 0.92; }
+    
+    .btn-white .arrow-wrap {
+          width: 22px;
+          height: 22px;
+          background: rgba(92,53,32,0.1);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+    
+    .footer-contact-list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+    
+    .footer-contact-list li {
+          display: flex;
+          align-items: flex-start;
+          gap: 9px;
+        }
+    
+    .footer-contact-icon {
+          width: 18px;
+          height: 18px;
+          flex-shrink: 0;
+          margin-top: 1px;
+          color: var(--rust);
+          font-style: normal;
+          font-size: 13px;
+          display: flex;
+          align-items: center;
+        }
+    
+    .footer-contact-list a {
+          font-size: 13px;
+          color: var(--neutral-mid);
+          text-decoration: none;
+          line-height: 1.5;
+          transition: color 0.15s;
+        }
+    
+    .footer-contact-list a:hover { color: var(--charcoal); }
+    
+    .icon-svg { display: block; }
+    
+    @keyframes heroReveal {
+          from { opacity: 0; transform: translateY(40px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+    
+    @keyframes heroPhotoReveal {
+          from { opacity: 0; transform: translateX(44px) scale(0.96); }
+          to   { opacity: 1; transform: translateX(0) scale(1); }
+        }
+    
+    @keyframes heroFloat {
+          0%, 100% { transform: translateY(0px); }
+          50%       { transform: translateY(-13px); }
+        }
+    
+    @keyframes heroCardScale {
+          from { opacity: 0; transform: scale(0.982); }
+          to   { opacity: 1; transform: scale(1); }
+        }
+    
+    .hero-card { animation: heroCardScale 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0s both; }
+    
+    .hero-h1   { animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+    
+    .hero-sub  { animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    
+    .hero-left .btn-dark { animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both; }
+    
+    .hero-rating { animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.70s both; }
+    
+    .hero-img  { animation: heroPhotoReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both, heroFloat 9s ease-in-out 2s infinite; }
+    
+    .stagger-item {
+          opacity: 0;
+          transform: translateY(30px);
+          transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    
+    .stagger-item.is-visible { opacity: 1; transform: translateY(0); }
+    
+    .stagger-item:nth-child(1) { transition-delay: 0s; }
+    
+    .stagger-item:nth-child(2) { transition-delay: 0.15s; }
+    
+    .stagger-item:nth-child(3) { transition-delay: 0.30s; }
+    
+    .stagger-item:nth-child(4) { transition-delay: 0.45s; }
+    
+    @keyframes gentle-pulse {
+          0%, 100% { transform: scale(1); opacity: 0.9; }
+          50%       { transform: scale(1.04); opacity: 0.5; }
+        }
+    
+    .large-ring, .medium-ring, .small-ring, .xlarge-ring {
+          opacity: 0;
+          transition: opacity 1s ease;
+        }
+    
+    .xlarge-ring.is-visible { opacity: 1; animation: gentle-pulse 7s ease-in-out infinite; animation-delay: 0s; }
+    
+    .large-ring.is-visible  { opacity: 1; animation: gentle-pulse 7s ease-in-out infinite; animation-delay: 0.6s; }
+    
+    .medium-ring.is-visible { opacity: 1; animation: gentle-pulse 7s ease-in-out infinite; animation-delay: 1.2s; }
+    
+    .small-ring.is-visible  { opacity: 1; animation: gentle-pulse 7s ease-in-out infinite; animation-delay: 1.8s; }
+    
+    .nav-hamburger {
+          display: none;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 5px;
+          width: 38px;
+          height: 38px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 6px;
+          border-radius: 8px;
+          margin-left: 12px;
+          flex-shrink: 0;
+        }
+    
+    .nav-hamburger span {
+          display: block;
+          width: 20px;
+          height: 1.5px;
+          background: var(--charcoal);
+          border-radius: 2px;
+          transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), opacity 0.25s ease;
+        }
+    
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    
+    .mobile-nav-drawer {
+          display: none;
+          position: fixed;
+          inset: 68px 0 0 0;
+          background: #fff;
+          z-index: 997;
+          flex-direction: column;
+          padding: 40px 28px 48px;
+          overflow-y: auto;
+          border-top: 1px solid var(--border);
+        }
+    
+    .mobile-nav-drawer.open { display: flex; }
+    
+    .mobile-nav-links {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+        }
+    
+    .mobile-nav-links li a {
+          display: block;
+          padding: 20px 0;
+          border-bottom: 1px solid var(--border);
+          font-family: 'IBM Plex Serif', serif;
+          font-size: 30px;
+          font-weight: 400;
+          color: var(--charcoal);
+          text-decoration: none;
+          letter-spacing: -0.025em;
+          transition: color 0.2s ease, padding-left 0.3s cubic-bezier(0.16,1,0.3,1);
+        }
+    
+    .mobile-nav-links li:first-child a { border-top: 1px solid var(--border); }
+    
+    .mobile-nav-links li a:active { color: var(--rust); padding-left: 6px; }
+    
+    .mobile-nav-footer {
+          margin-top: 40px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+    
+    .mobile-nav-footer .btn-dark { justify-content: center; }
+    
+    .mobile-nav-meta {
+          font-size: 12px;
+          color: var(--neutral-light);
+          line-height: 1.6;
+        }
+    
+    .desktop-only { }
+    
+    .mobile-only { display: none; }
+    
+    @media (max-width: 768px) {
+          
+          .desktop-only { display: none !important; }
+          .mobile-only  { display: block; }
+    
+          body { padding-top: 60px; }
+    
+          
+          .container { padding: 0 20px; }
+    
+          
+          .site-nav { }
+          .nav-inner {
+            padding: 0 20px;
+            height: 60px;
+            gap: 0;
+          }
+          .nav-menu { display: none; }
+          .nav-hamburger { display: flex; }
+          .nav-book { display: none; }
+    
+          
+          .hero { padding: 10px 16px 28px; }
+          .hero-card { border-radius: 16px; }
+          .hero-grid {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+          }
+          .hero-right {
+            order: -1;
+            height: 260px;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+          }
+          .hero-blob { display: none; }
+          .hero-photo-wrap { height: 260px; width: 100%; }
+          .hero-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            animation: none !important;
+          }
+          .hero-left {
+            padding: 28px 24px 32px;
+            justify-content: flex-start;
+            gap: 0;
+          }
+          .hero-h1 {
+            font-size: 32px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+          }
+          .hero-sub {
+            font-size: 14px;
+            max-width: 100%;
+            margin-bottom: 20px;
+          }
+          .hero-rating {
+            margin-top: 22px;
+            width: 100%;
+          }
+          .rating-note { max-width: 100%; }
+    
+          
+          .chi-sono-section { padding: 60px 0 52px; }
+          .chi-sono-heading { font-size: 30px; margin-bottom: 36px; }
+          .chi-sono-cols {
+            grid-template-columns: 1fr;
+            gap: 36px;
+          }
+          .chi-sono-quote { font-size: 15.5px; }
+          .chi-sono-cta { margin-top: 28px; }
+    
+          
+          .gallery-section { padding: 48px 0 40px; }
+          .gallery-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 28px;
+          }
+          .gallery-scroller { margin: 0 -20px; }
+          .gallery-img { height: 200px; }
+    
+          
+          .services-section { padding: 52px 0 56px; }
+          .services-mobile-heading {
+            text-align: center;
+            margin-bottom: 32px;
+          }
+          .rings-overlay { display: none; }
+          .service-content-wrapper {
+            grid-template-columns: 1fr;
+            column-gap: 0;
+            row-gap: 10px;
+            padding: 0;
+          }
+          .service-1 { grid-row: 1; grid-column: 1; }
+          .service-2 { grid-row: 2; grid-column: 1; }
+          .service-3 { grid-row: 3; grid-column: 1; }
+          .service-4 { grid-row: 4; grid-column: 1; }
+          .service-card { padding: 22px 22px 24px; }
+          
+          .service-card:hover::before { opacity: 0; }
+          .service-1:hover, .service-2:hover,
+          .service-3:hover, .service-4:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: var(--border);
+            color: inherit;
+          }
+          .service-card:hover .service-title { color: var(--charcoal); }
+          .service-card:hover .service-excerpt { color: var(--neutral-mid); }
+          .service-card:hover .service-icon svg path,
+          .service-card:hover .service-icon svg circle,
+          .service-card:hover .service-icon svg rect,
+          .service-card:hover .service-icon svg polyline,
+          .service-card:hover .service-icon svg line { stroke: #c27540; }
+          .service-card:hover .service-card-arrow { opacity: 0; }
+    
+          
+          .servizi-section { padding: 56px 0 52px; }
+          .servizi-heading { font-size: 28px; margin-bottom: 28px; }
+          .servizi-grid { grid-template-columns: 1fr; gap: 10px; }
+          .servizi-card {
+            min-height: auto;
+            padding: 32px 28px 36px;
+            cursor: default;
+          }
+          
+          .servizi-card.active, .servizi-card.dimmed {
+            transform: none;
+            opacity: 1;
+            box-shadow: none;
+            border-color: var(--border);
+            color: inherit;
+          }
+          .servizi-card.active::before { opacity: 0; }
+          .servizi-card.active .servizi-card-desc { color: var(--neutral-mid); }
+          .servizi-card.active .servizi-card-extra { max-height: 0; margin-top: 0; }
+          .servizi-card-name { font-size: 22px; }
+          .servizi-cta { margin-top: 28px; }
+    
+          
+          .faq-section { padding: 0 16px 56px; }
+          .faq-card { padding: 40px 24px 48px; border-radius: 18px; }
+          .faq-title-wrap { margin-bottom: 36px; }
+          .faq-inner {
+            grid-template-columns: 1fr;
+            gap: 0;
+          }
+          .faq-img { display: none; }
+    
+          
+          .cta-section { padding: 64px 0; }
+          .cta-h2 { font-size: 30px; }
+          .cta-sub { font-size: 13px; }
+          .cta-ring-3, .cta-ring-4 { display: none; }
+    
+          
+          .site-footer { padding: 44px 0 28px; }
+          .footer-top {
+            grid-template-columns: 1fr;
+            gap: 32px;
+            padding-bottom: 32px;
+          }
+          .footer-bottom {
+            flex-direction: column-reverse;
+            align-items: flex-start;
+            gap: 18px;
+          }
+        }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="site-nav">
+  <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/>
+        </svg>
+        <span class="nav-logo-text">Maria Zoffoli</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#chi-sono">Chi Sono</a></li>
+        <li><a href="#servizi">Servizi</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#contatti" class="nav-book">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Prenota un Colloquio
+        </a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav-drawer" id="mobileDrawer">
+  <ul class="mobile-nav-links">
+    <li><a href="#chi-sono" class="drawer-link">Chi Sono</a></li>
+    <li><a href="#servizi" class="drawer-link">Servizi</a></li>
+    <li><a href="#contatti" class="drawer-link">Contatti</a></li>
+  </ul>
+  <div class="mobile-nav-footer">
+    <a href="mailto:maria.zoffoli.psicologa@gmail.com" class="btn-dark">
+      Prenota un Colloquio
+      <span class="arrow-wrap">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg>
+      </span>
+    </a>
+    <p class="mobile-nav-meta">Bologna · Online su tutto il territorio nazionale</p>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-top">
+          <h1 class="hero-h1">Non sei sola.<br><em>Il percorso</em> inizia qui.</h1>
+          <p class="hero-sub">Offro uno spazio protetto di ascolto e supporto, dove ogni storia può respirare e trasformarsi.</p>
+          <a href="#contatti" class="btn-dark">
+            Prenota un Colloquio
+            <span class="arrow-wrap">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero-rating">
+          <div class="rating-row">
+            <div class="avatars">
+              <div class="av"><img src="https://placehold.co/30x30/e2d6c8/9e9990" alt=""></div>
+              <div class="av"><img src="https://placehold.co/30x30/d5c9bb/8e8880" alt=""></div>
+              <div class="av"><img src="https://placehold.co/30x30/c8bcaf/7e7870" alt=""></div>
+            </div>
+            <div class="stars-rating">
+              <div class="stars">
+                <svg class="star-svg" viewBox="0 0 20 20"><path d="M10 1l2.39 7.36H20l-6.18 4.49 2.36 7.26L10 16.27l-6.18 4.84 2.36-7.26L0 8.36h7.61z"/></svg>
+                <svg class="star-svg" viewBox="0 0 20 20"><path d="M10 1l2.39 7.36H20l-6.18 4.49 2.36 7.26L10 16.27l-6.18 4.84 2.36-7.26L0 8.36h7.61z"/></svg>
+                <svg class="star-svg" viewBox="0 0 20 20"><path d="M10 1l2.39 7.36H20l-6.18 4.49 2.36 7.26L10 16.27l-6.18 4.84 2.36-7.26L0 8.36h7.61z"/></svg>
+                <svg class="star-svg" viewBox="0 0 20 20"><path d="M10 1l2.39 7.36H20l-6.18 4.49 2.36 7.26L10 16.27l-6.18 4.84 2.36-7.26L0 8.36h7.61z"/></svg>
+                <svg class="star-svg" viewBox="0 0 20 20"><path d="M10 1l2.39 7.36H20l-6.18 4.49 2.36 7.26L10 16.27l-6.18 4.84 2.36-7.26L0 8.36h7.61z"/></svg>
+              </div>
+              <span class="rating-label">4.9/5 — Valutazione</span>
+            </div>
+          </div>
+          <p class="rating-note">Iscritta all'Albo degli Psicologi dell'Emilia-Romagna n. 12547 A.</p>
+        </div>
+      </div>
+
+      <div class="hero-right">
+<div class="hero-photo-wrap">
+          <img src="/images/hero-photo.webp" alt="Person" class="hero-img">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHI SONO ===== -->
+<section class="chi-sono-section" id="chi-sono">
+  <div class="container">
+
+    <h2 class="chi-sono-heading fade-up">Chi <em>sono</em></h2>
+
+    <div class="chi-sono-cols">
+
+      <!-- Left: bio -->
+      <div class="fade-up">
+        <p class="chi-sono-quote">Le parole non sono strumenti neutrali: creano mondi.</p>
+        <p class="chi-sono-p">Credo che cambiare il modo in cui raccontiamo la nostra storia sia il primo passo per cambiare la nostra vita.</p>
+        <p class="chi-sono-p">Nel mio lavoro parto da una convinzione profonda: siamo fatti di legami e storie che ci accompagnano e ci influenzano ogni giorno. Le relazioni ci costruiscono e possono diventare una risorsa preziosa per il nostro benessere.</p>
+        <p class="chi-sono-p">Il mio lavoro consiste nell'offrire uno spazio protetto di ascolto e supporto, dove ogni persona possa sentirsi accolta senza giudizio. Un luogo in cui ogni storia possa respirare e trasformarsi, dando spazio a ciò che vivi ed esplorando anche le risorse che hai già dentro di te, ma che forse oggi fai fatica a vedere.</p>
+        <div class="chi-sono-cta">
+          <a href="#contatti" class="btn-dark">
+            Prenota un Colloquio
+            <span class="arrow-wrap">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: credentials -->
+      <div class="chi-sono-creds fade-up" style="transition-delay:0.22s">
+        <div class="cred-card">
+          <div class="cred-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+          </div>
+          <div>
+            <p class="cred-label">Professione</p>
+            <p class="cred-title">Psicologa</p>
+            <p style="font-size:11.5px;color:var(--rust);font-weight:600;letter-spacing:0.04em;margin-top:5px;line-height:1.4;">Iscritta Albo Emilia-Romagna n. 12547 A</p>
+          </div>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <p class="cred-label">Specializzazione</p>
+            <p class="cred-title">Sessuologa Clinica</p>
+          </div>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c27540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <p class="cred-label">In formazione</p>
+            <p class="cred-title">Specializzanda in Psicoterapia Sistemico-Relazionale</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services-section" id="servizi">
+
+  <!-- Mobile-only title (rings overlay is hidden on mobile) -->
+  <div class="container mobile-only services-mobile-heading">
+    <h2 class="rings-h2 fade-up">Al tuo fianco, con <em>cura</em></h2>
+  </div>
+
+  <!-- Rings overlay — absolutely centered behind cards -->
+  <div class="rings-overlay">
+    <div class="rign-wrapper">
+      <div class="xlarge-ring ring"></div>
+      <div class="large-ring ring"></div>
+      <div class="medium-ring ring"></div>
+      <div class="small-ring ring"></div>
+      <div class="title-2">
+        <h2 class="rings-h2">Al tuo fianco, con <em>cura</em></h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="service-content-wrapper stagger-container">
+
+      <!-- Service 1 -->
+      <a href="/esperienze-competenze.html" class="service-card service-1 stagger-item">
+        <div class="service-card-arrow-wrap"><div class="service-card-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg></div></div>
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="15" r="9" stroke="#c27540" stroke-width="1.5"/>
+            <path d="M13 25l-2 9 4.5-3 4.5 3-4.5-9" stroke="#c27540" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M27 25l2 9-4.5-3" stroke="#c27540" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="service-content">
+          <p class="service-title">Esperienze e competenze</p>
+          <p class="service-excerpt">Anni di pratica clinica, formazione accademica approfondita e specializzazioni avanzate per offrirti un supporto qualificato.</p>
+        </div>
+      </a>
+
+      <!-- Service 2 -->
+      <a href="/come-lavoro.html" class="service-card service-2 stagger-item">
+        <div class="service-card-arrow-wrap"><div class="service-card-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg></div></div>
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="12" stroke="#c27540" stroke-width="1.5"/>
+            <path d="M14 17c0-3.3 2.7-6 6-6s6 2.7 6 6c0 2.4-1.4 4.5-3.5 5.5V26h-5v-3.5C15.4 21.5 14 19.4 14 17z" stroke="#c27540" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M17.5 30h5" stroke="#c27540" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="service-content">
+          <p class="service-title">Come lavoro</p>
+          <p class="service-excerpt">Un approccio sistemico e relazionale, rispettoso dei tuoi tempi. Lavoro in presenza a Bologna e online su tutto il territorio nazionale.</p>
+        </div>
+      </a>
+
+      <!-- Service 3 -->
+      <a href="/a-chi-mi-rivolgo.html" class="service-card service-3 stagger-item">
+        <div class="service-card-arrow-wrap"><div class="service-card-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg></div></div>
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="13" cy="13" r="5" stroke="#c27540" stroke-width="1.5"/>
+            <circle cx="27" cy="13" r="5" stroke="#c27540" stroke-width="1.5"/>
+            <path d="M3 34c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#c27540" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M27 24c5.5 0 10 4.5 10 10" stroke="#c27540" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="service-content">
+          <p class="service-title">A chi mi rivolgo</p>
+          <p class="service-excerpt">Lavoro con adulti, coppie e famiglie che attraversano momenti di difficoltà, cambiamento o semplicemente desiderano crescere.</p>
+        </div>
+      </a>
+
+      <!-- Service 4 -->
+      <a href="/percorso-formativo.html" class="service-card service-4 stagger-item">
+        <div class="service-card-arrow-wrap"><div class="service-card-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg></div></div>
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="8" y="5" width="24" height="30" rx="3" stroke="#c27540" stroke-width="1.5"/>
+            <path d="M14 13h12M14 19h12M14 25h8" stroke="#c27540" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="service-content">
+          <p class="service-title">Percorso formativo</p>
+          <p class="service-excerpt">Laurea magistrale in psicologia, specializzazione in sessuologia clinica e percorso avanzato in psicoterapia sistemico-relazionale.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== SERVIZI SPOTLIGHT ===== -->
+<section class="servizi-section">
+  <div class="container">
+    <h2 class="servizi-heading fade-up">I miei <em>servizi</em></h2>
+    <div class="servizi-grid" id="serviziGrid">
+      <div class="servizi-card servizi-card-1">
+        <p class="servizi-card-name">Cura Personalizzata</p>
+        <p class="servizi-card-desc">Ogni percorso è costruito su misura, partendo dalla tua storia, dalle tue relazioni e dal contesto in cui vivi.</p>
+        <p class="servizi-card-extra">Non esiste un modello unico. Il mio approccio sistemico-relazionale mi permette di leggere la tua situazione nella sua complessità e costruire insieme a te un percorso che risponda davvero alle tue esigenze.</p>
+      </div>
+      <div class="servizi-card servizi-card-2">
+        <p class="servizi-card-name">100% Riservato</p>
+        <p class="servizi-card-desc">La tua privacy è sempre protetta, nel pieno rispetto delle norme deontologiche e del segreto professionale.</p>
+        <p class="servizi-card-extra">Tutto ciò che condividi rimane tra noi. Le sedute si svolgono in uno spazio fisico o virtuale progettato per garantirti massima riservatezza e sicurezza, così puoi esprimerti liberamente.</p>
+      </div>
+    </div>
+    <div class="servizi-cta">
+      <a href="mailto:maria.zoffoli.psicologa@gmail.com" class="btn-dark">
+        Prenota un Colloquio
+        <span class="arrow-wrap">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="faq-card">
+    <div class="faq-title-wrap fade-up">
+      <h2 class="section-h2">Domande Frequenti</h2>
+      <p class="section-sub">Uno spazio di risposte per aiutarti a fare il primo passo con serenità.</p>
+    </div>
+    <div class="faq-inner">
+      <div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-btn" onclick="toggleFaq(this)">
+              Come si svolge il primo colloquio?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-text">Il primo incontro è uno spazio di conoscenza reciproca. Il mio obiettivo è ascoltare la tua richiesta e comprendere il motivo che ti ha spinto a cercare supporto. Non è un interrogatorio, ma una conversazione protetta in cui inizieremo a tracciare insieme i primi obiettivi del percorso.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">
+              Le sedute online sono efficaci quanto quelle in presenza?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-text">Assolutamente sì. Numerosi studi scientifici confermano che l'efficacia della consulenza psicologica online è del tutto paragonabile a quella in studio. La modalità online offre il vantaggio di trovarsi nel proprio ambiente domestico, eliminando i tempi di spostamento e garantendo massima riservatezza.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">
+              Quanto dura un percorso psicologico?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-text">Non esiste una risposta univoca, perché ogni storia è unica. Alcune situazioni richiedono pochi incontri di consulenza focalizzata, mentre altri percorsi richiedono più tempo. Definiremo insieme la frequenza e faremo bilanci periodici sul lavoro svolto.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">
+              Le spese per le sedute sono detraibili?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="faq-text">Sì. In quanto prestazioni sanitarie fornite da una psicologa regolarmente iscritta all'Albo, le fatture sono detraibili dalle tasse al 19%. I pagamenti devono essere effettuati con metodi tracciabili (bonifico, carta di credito o app di pagamento).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="/images/gallery-7.png" alt="Consultation" class="faq-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="contatti">
+  <div class="cta-rings-overlay">
+    <div class="cta-ring cta-ring-1"></div>
+    <div class="cta-ring cta-ring-2"></div>
+    <div class="cta-ring cta-ring-3"></div>
+    <div class="cta-ring cta-ring-4"></div>
+  </div>
+  <div class="container cta-body fade-up">
+    <h2 class="cta-h2">Inizia il tuo <em>Percorso</em></h2>
+    <p class="cta-sub">Prenota un primo colloquio conoscitivo. Ti risponderò con cura,<br>perché ogni passo verso te stessa conta.</p>
+    <a href="mailto:maria.zoffoli.psicologa@gmail.com" class="btn-white">
+      Prenota un Colloquio
+      <span class="arrow-wrap">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8L8 2M8 2H4M8 2v4"/></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+
+      <!-- Brand + Contacts -->
+      <div>
+        <div class="footer-brand-mark">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 3.58172 19.5817 0 24 0C28.4183 0 32 3.58172 32 8C32 12.4183 28.4183 16 24 16C28.4183 16 32 19.5817 32 24C32 28.4183 28.4183 32 24 32C19.5817 32 16 28.4183 16 24C16 28.4183 12.4183 32 8 32C3.58172 32 0 28.4183 0 24C0 19.5817 3.58172 16 8 16Z" fill="#A1A16A"/>
+          </svg>
+          <span class="footer-brand-name">Maria Zoffoli</span>
+        </div>
+        <p class="footer-tagline">Psicologa, Sessuologa Clinica e Specializzanda in Psicoterapia Sistemico-Relazionale.</p>
+      </div>
+
+      <!-- Naviga -->
+      <div>
+        <p class="footer-col-title">Naviga</p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="#chi-sono">Chi Sono</a></li>
+          <li><a href="#servizi">Servizi</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </div>
+
+      <!-- Servizi -->
+      <div>
+        <p class="footer-col-title">Approfondimenti</p>
+        <ul class="footer-links">
+          <li><a href="/esperienze-competenze.html">Esperienze e competenze</a></li>
+          <li><a href="/come-lavoro.html">Come lavoro</a></li>
+          <li><a href="/a-chi-mi-rivolgo.html">A chi mi rivolgo</a></li>
+          <li><a href="/percorso-formativo.html">Percorso formativo</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social-icons">
+        <!-- Instagram -->
+        <a href="#" class="footer-social-icon" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="#" class="footer-social-icon" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <!-- Email -->
+        <a href="mailto:maria.zoffoli.psicologa@gmail.com" class="footer-social-icon" aria-label="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="tel:+393456306196" class="footer-social-icon" aria-label="Telefono">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+      </div>
+      <p class="footer-copy">Copyright 2025 Dott.ssa Maria Zoffoli. Tutti i diritti riservati.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===== HAMBURGER MENU ===== */
+  (function() {
+    var btn = document.getElementById('navHamburger');
+    var drawer = document.getElementById('mobileDrawer');
+    if (!btn || !drawer) return;
+    function closeDrawer() {
+      btn.classList.remove('open');
+      drawer.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    btn.addEventListener('click', function() {
+      var isOpen = drawer.classList.contains('open');
+      if (isOpen) { closeDrawer(); }
+      else {
+        btn.classList.add('open');
+        drawer.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+    document.querySelectorAll('.drawer-link').forEach(function(link) {
+      link.addEventListener('click', closeDrawer);
+    });
+  })();
+
+  /* ===== SERVIZI SPOTLIGHT ===== */
+  (function() {
+    var cards = document.querySelectorAll('#serviziGrid .servizi-card');
+    cards.forEach(function(card, idx) {
+      card.addEventListener('mouseenter', function() {
+        cards.forEach(function(c) { c.classList.remove('active', 'dimmed'); });
+        card.classList.add('active');
+        cards[1 - idx].classList.add('dimmed');
+      });
+      card.addEventListener('mouseleave', function() {
+        cards.forEach(function(c) { c.classList.remove('active', 'dimmed'); });
+      });
+    });
+  })();
+
+  /* ===== FAQ TOGGLE ===== */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  /* ===== NAVBAR SCROLL BG ===== */
+  (function () {
+    var nav = document.querySelector('.site-nav');
+    function onScroll() {
+      if (window.scrollY > 50) {
+        nav.classList.add('is-scrolled');
+      } else {
+        nav.classList.remove('is-scrolled');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  /* ===== INTERSECTION OBSERVER: fade-up, stagger-item, rings ===== */
+  (function () {
+    var fadeObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          fadeObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    /* Fade-up elements */
+    document.querySelectorAll('.fade-up').forEach(function (el) {
+      fadeObs.observe(el);
+    });
+
+    /* Stagger containers — observe each stagger-item individually */
+    document.querySelectorAll('.stagger-item').forEach(function (el) {
+      fadeObs.observe(el);
+    });
+
+    /* Rings — triggered when the ring wrapper enters viewport */
+    var ringObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          ringObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.ring').forEach(function (el) {
+      ringObs.observe(el);
+    });
+  })();
+
+  /* ===== CTA ORBITING DOTS ===== */
+  (function() {
+    var cta = document.querySelector('.cta-section');
+    if (!cta) return;
+    var overlay = cta.querySelector('.cta-rings-overlay');
+
+    // ring radii (half of each ring diameter), dots per ring, speed (rad/frame), direction
+    var sizes = ['sm', 'md', 'lg'];
+    // Each ring has one direction (dir: 1 = CW, -1 = CCW), dots vary slightly in speed
+    var config = [
+      { r: 278, dir:  1, speeds: [0.0040, 0.0028, 0.0018] },
+      { r: 350, dir: -1, speeds: [0.0030, 0.0022, 0.0015, 0.0035] },
+      { r: 450, dir:  1, speeds: [0.0022, 0.0016, 0.0028] },
+      { r: 560, dir: -1, speeds: [0.0015, 0.0028, 0.0020, 0.0013] },
+    ];
+
+    var particles = [];
+
+    config.forEach(function(ring) {
+      ring.speeds.forEach(function(spd) {
+        var el = document.createElement('div');
+        var size = sizes[Math.floor(Math.random() * sizes.length)];
+        el.className = 'cta-orbit-dot ' + size;
+        overlay.appendChild(el);
+        particles.push({ el: el, r: ring.r, angle: Math.random() * Math.PI * 2, speed: spd * ring.dir });
+      });
+    });
+
+    function tick() {
+      var cx = cta.offsetWidth  / 2;
+      var cy = cta.offsetHeight / 2;
+      particles.forEach(function(p) {
+        p.angle += p.speed;
+        p.el.style.left = (cx + p.r * Math.cos(p.angle)) + 'px';
+        p.el.style.top  = (cy + p.r * Math.sin(p.angle)) + 'px';
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+
+</body>
+</html>

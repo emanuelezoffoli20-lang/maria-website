@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+temporary screenshots/
+*_page-0001.jpg
+.env
+.env.*
+.vscode/
+.idea/
